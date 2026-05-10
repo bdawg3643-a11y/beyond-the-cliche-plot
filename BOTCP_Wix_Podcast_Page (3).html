@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Beyond The Cliche Plot — Podcast</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+      body {
+        background-color: #0a0e1a;
+        color: #e8dfc8;
+        font-family: 'Lato', sans-serif;
+      }
+    
+      /* ===== HERO SECTION ===== */
+      .hero {
+        background: linear-gradient(135deg, #0a0e1a 0%, #0f1830 40%, #1a0a05 100%);
+        border-bottom: 2px solid #c9922a;
+        padding: 60px 40px 50px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: radial-gradient(ellipse at center top, rgba(201,146,42,0.12) 0%, transparent 70%);
+        pointer-events: none;
+      }
+      .hero-badge {
+        display: inline-block;
+        background: rgba(201,146,42,0.15);
+        border: 1px solid #c9922a;
+        color: #c9922a;
+        font-family: 'Cinzel', serif;
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 6px 18px;
+        border-radius: 2px;
+        margin-bottom: 24px;
+      }
+      .hero h1 {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(28px, 5vw, 52px);
+        font-weight: 900;
+        color: #ffffff;
+        line-height: 1.1;
+        margin-bottom: 8px;
+        text-shadow: 0 0 40px rgba(201,146,42,0.3);
+      }
+      .hero h1 span { color: #c9922a; }
+      .hero .subtitle {
+        font-family: 'Lato', sans-serif;
+        font-size: clamp(13px, 2vw, 17px);
+        color: #a89880;
+        font-weight: 300;
+        letter-spacing: 1px;
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-host {
+        font-size: 13px;
+        color: #c9922a;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-family: 'Cinzel', serif;
+      }
+    
+      /* ===== SERIES NAV TABS ===== */
+      .series-nav {
+        background: #0d1120;
+        border-bottom: 1px solid rgba(201,146,42,0.3);
+        padding: 0 20px;
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        overflow-x: auto;
+      }
+      .series-tab {
+        display: inline-block;
+        padding: 16px 24px;
+        font-family: 'Cinzel', serif;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #a89880;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+      .series-tab:hover, .series-tab.active {
+        color: #c9922a;
+        border-bottom-color: #c9922a;
+        background: rgba(201,146,42,0.06);
+      }
+    
+      /* ===== MAIN CONTAINER ===== */
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 50px 24px;
+      }
+    
+      /* ===== SECTION HEADER ===== */
+      .section-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .section-header .series-label {
+        display: inline-block;
+        background: transparent;
+        border: 1px solid #c9922a;
+        color: #c9922a;
+        font-family: 'Cinzel', serif;
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 5px 14px;
+        border-radius: 2px;
+        margin-bottom: 14px;
+      }
+      .section-header h2 {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(20px, 4vw, 32px);
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 10px;
+      }
+      .section-header p {
+        font-size: 15px;
+        color: #8a7a6a;
+        line-height: 1.7;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .gold-divider {
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #c9922a, transparent);
+        margin: 16px auto 0;
+      }
+    
+      /* ===== SPOTIFY EMBED WRAPPER ===== */
+      .spotify-embed-wrapper {
+        background: #0d1120;
+        border: 1px solid rgba(201,146,42,0.25);
+        border-radius: 8px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+      }
+      .spotify-embed-wrapper iframe {
+        width: 100%;
+        border-radius: 6px;
+        display: block;
+      }
+      .embed-placeholder {
+        background: rgba(201,146,42,0.05);
+        border: 2px dashed rgba(201,146,42,0.3);
+        border-radius: 6px;
+        padding: 40px 20px;
+        text-align: center;
+      }
+      .embed-placeholder p {
+        color: #c9922a;
+        font-family: 'Cinzel', serif;
+        font-size: 13px;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+      .embed-placeholder small {
+        color: #6a5a4a;
+        font-size: 12px;
+        display: block;
+      }
+    
+      /* ===== SERIES BLOCK ===== */
+      .series-block {
+        margin-bottom: 70px;
+        padding-bottom: 70px;
+        border-bottom: 1px solid rgba(201,146,42,0.15);
+      }
+      .series-block:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+      }
+    
+      /* ===== EPISODE COUNT BADGE ===== */
+      .ep-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(201,146,42,0.1);
+        border: 1px solid rgba(201,146,42,0.3);
+        border-radius: 20px;
+        padding: 4px 14px;
+        font-size: 12px;
+        color: #c9922a;
+        margin-top: 12px;
+        font-family: 'Lato', sans-serif;
+        letter-spacing: 1px;
+      }
+      .ep-dot {
+        width: 6px; height: 6px;
+        background: #c9922a;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+      }
+    
+      /* ===== COMING SOON TEASER ===== */
+      .teaser-card {
+        background: linear-gradient(135deg, #0d1120 0%, #1a0f05 100%);
+        border: 1px solid rgba(201,146,42,0.4);
+        border-radius: 8px;
+        padding: 50px 30px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .teaser-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: radial-gradient(ellipse at center, rgba(201,146,42,0.08) 0%, transparent 70%);
+        pointer-events: none;
+      }
+      .teaser-card .coming-soon {
+        font-family: 'Cinzel', serif;
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: #c9922a;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+        display: block;
+      }
+      .teaser-card h3 {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(18px, 3vw, 26px);
+        color: #ffffff;
+        margin-bottom: 14px;
+      }
+      .teaser-card p {
+        color: #8a7a6a;
+        font-size: 15px;
+        line-height: 1.7;
+        max-width: 480px;
+        margin: 0 auto 28px;
+      }
+      .btn-subscribe {
+        display: inline-block;
+        background: linear-gradient(135deg, #c9922a, #e8b84b);
+        color: #0a0e1a;
+        font-family: 'Cinzel', serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 14px 32px;
+        border-radius: 3px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(201,146,42,0.3);
+      }
+      .btn-subscribe:hover {
+        background: linear-gradient(135deg, #e8b84b, #c9922a);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 28px rgba(201,146,42,0.45);
+      }
+    
+      /* ===== LISTEN ON SECTION ===== */
+      .listen-on {
+        background: #0d1120;
+        border-top: 1px solid rgba(201,146,42,0.2);
+        border-bottom: 1px solid rgba(201,146,42,0.2);
+        padding: 30px 24px;
+        text-align: center;
+        margin-bottom: 0;
+      }
+      .listen-on p {
+        font-family: 'Cinzel', serif;
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: #6a5a4a;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .platform-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+      .platform-btn {
+        display: inline-block;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(201,146,42,0.25);
+        color: #c9922a;
+        font-size: 12px;
+        font-family: 'Lato', sans-serif;
+        letter-spacing: 1px;
+        padding: 9px 20px;
+        border-radius: 3px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .platform-btn:hover {
+        background: rgba(201,146,42,0.1);
+        border-color: #c9922a;
+        color: #ffffff;
+      }
+    
+      /* ===== FOOTER BAR ===== */
+      .podcast-footer {
+        background: #070a12;
+        padding: 24px;
+        text-align: center;
+        border-top: 1px solid rgba(201,146,42,0.15);
+      }
+      .podcast-footer p {
+        font-size: 12px;
+        color: #4a3a2a;
+        letter-spacing: 1px;
+        font-family: 'Cinzel', serif;
+      }
+      .podcast-footer span { color: #c9922a; }
+    
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 600px) {
+        .hero { padding: 40px 20px 36px; }
+        .container { padding: 36px 16px; }
+        .series-tab { padding: 14px 16px; font-size: 10px; }
+        .spotify-embed-wrapper { padding: 16px; }
+      }
+    </style>
+    </head>
+    <body>
+    
+    <!-- ===== HERO ===== -->
+    <div class="hero">
+      <div class="hero-badge">Original Podcast Series</div>
+      <h1>Beyond The <span>Cliche</span> Plot</h1>
+      <p class="subtitle">Where familiar phrases meet deeper truths. Psychology, culture, and real talk — every episode.</p>
+      <div class="hero-host">Hosted by Brian S. Bradley &nbsp;|&nbsp; Dragon Fire Studios</div>
+    </div>
+    
+    <!-- ===== SERIES NAVIGATION ===== -->
+    <div class="series-nav">
+      <a class="series-tab active" href="#series1">Series 1: Cliche vs Truth</a>
+      <a class="series-tab" href="#series2">Series 2: Gender Cliche Files</a>
+      <a class="series-tab" href="#series3">Series 3: Duality</a>
+    </div>
+    
+    <!-- ===== LISTEN ON PLATFORMS ===== -->
+    <div class="listen-on">
+      <p>Also Available On</p>
+      <div class="platform-links">
+        <a class="platform-btn" href="https://open.spotify.com" target="_blank">Spotify</a>
+        <a class="platform-btn" href="https://podcasts.apple.com" target="_blank">Apple Podcasts</a>
+        <a class="platform-btn" href="https://music.amazon.com/podcasts" target="_blank">Amazon Music</a>
+        <a class="platform-btn" href="https://www.iheart.com" target="_blank">iHeartRadio</a>
+        <a class="platform-btn" href="https://www.youtube.com" target="_blank">YouTube</a>
+      </div>
+    </div>
+    
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container">
+    
+      <!-- SERIES 1 -->
+      <div class="series-block" id="series1">
+        <div class="section-header">
+          <div class="series-label">Series 1 &mdash; Original Show</div>
+          <h2>The Cliche vs The Truth</h2>
+          <p>The series that started it all. 20 deep-dive episodes challenging the phrases we live by through the lens of psychology, neuroscience, and real-world truth.</p>
+          <div class="gold-divider"></div>
+          <div class="ep-count">
+            <span class="ep-dot"></span>
+            20 Episodes &mdash; Season 1
+          </div>
+        </div>
+    
+        <!-- PASTE YOUR SPOTIFY EMBED CODE FOR SERIES 1 HERE -->
+        <div class="spotify-embed-wrapper">
+          <div class="embed-placeholder">
+            <p>Your Spotify Podcast Player — Series 1</p>
+            <small>Replace this block with your Spotify iframe embed code from podcasters.spotify.com</small>
+            <br/>
+            <small style="color:#4a3a2a; margin-top:8px; display:block;">
+              Example: &lt;iframe src="https://open.spotify.com/embed/show/YOUR_SHOW_ID" width="100%" height="232"...&gt;&lt;/iframe&gt;
+            </small>
+          </div>
+          <!-- EXAMPLE (uncomment and replace YOUR_SHOW_ID):
+          <iframe src="https://open.spotify.com/embed/show/YOUR_SHOW_ID?utm_source=generator&theme=0"
+            width="100%" height="352" frameBorder="0" allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"></iframe>
+          -->
+        </div>
+      </div>
+    
+      <!-- SERIES 2 -->
+      <div class="series-block" id="series2">
+        <div class="section-header">
+          <div class="series-label">Series 2</div>
+          <h2>The Gender Cliche Files</h2>
+          <p>The conversation gets personal. Eight episodes dismantling the gender-coded phrases that shaped how we see men, women, and everyone in between.</p>
+          <div class="gold-divider"></div>
+          <div class="ep-count">
+            <span class="ep-dot"></span>
+            8 Episodes
+          </div>
+        </div>
+    
+        <!-- PASTE YOUR SPOTIFY EMBED CODE FOR SERIES 2 HERE -->
+        <div class="spotify-embed-wrapper">
+          <div class="embed-placeholder">
+            <p>Your Spotify Podcast Player — Series 2</p>
+            <small>Replace this block with your Spotify iframe embed code for The Gender Cliche Files season</small>
+          </div>
+          <!-- EXAMPLE (uncomment and replace YOUR_SEASON_ID):
+          <iframe src="https://open.spotify.com/embed/show/YOUR_SHOW_ID?utm_source=generator&theme=0"
+            width="100%" height="352" frameBorder="0" allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"></iframe>
+          -->
+        </div>
+      </div>
+    
+      <!-- SERIES 3 -->
+      <div class="series-block" id="series3">
+        <div class="section-header">
+          <div class="series-label">Series 3 &mdash; Coming Soon</div>
+          <h2>The Duality Series</h2>
+          <div class="gold-divider"></div>
+        </div>
+    
+        <div class="teaser-card">
+          <span class="coming-soon">Coming Soon</span>
+          <h3>Two Truths. One Conversation.</h3>
+          <p>The next evolution of Beyond the Cliche Plot. A cinematic, immersive experience that holds two opposing truths in the same hand and asks: which one do you live by?</p>
+          <a class="btn-subscribe" href="https://open.spotify.com" target="_blank">Subscribe &amp; Be First to Know</a>
+        </div>
+      </div>
+    
+    </div><!-- end container -->
+    
+    <!-- ===== FOOTER ===== -->
+    <div class="podcast-footer">
+      <p>Beyond The Cliche Plot &nbsp;&mdash;&nbsp; <span>Dragon Fire Studios</span> &nbsp;&mdash;&nbsp; All Rights Reserved</p>
+    </div>
+    
+    <script>
+      // Simple tab highlighting on scroll / click
+      document.querySelectorAll('.series-tab').forEach(function(tab) {
+        tab.addEventListener('click', function() {
+          document.querySelectorAll('.series-tab').forEach(function(t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+        });
+      });
+    </script>
+    
+    </body>
+    </html>
